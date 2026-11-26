@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="夜行植物档案馆：收藏那些在月光下生长的植物与夜间观察记录。">
+  <title>夜行植物档案馆 · The Nocturnal Herbarium</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="spores" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="夜行植物档案馆首页">
+      <span class="brand-seal">NH</span>
+      <span class="brand-copy">
+        <strong>夜行植物档案馆</strong>
+        <small>THE NOCTURNAL HERBARIUM</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#archive">馆藏</a>
+      <a href="#field-notes">守夜记录</a>
+      <a href="#visit">来访</a>
+    </nav>
+
+    <a class="header-action" href="#archive">
+      <span>开放中</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span>FIELD NOTE № 023</span><span>AFTER DARK</span></p>
+        <h1>月光落下时，<br><em>植物开始说话。</em></h1>
+        <p class="hero-intro">一座只在日落后开放的虚拟档案馆。收集夜花、月影、孢子，以及人类未曾听见的微小动静。</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#archive">
+            <span>进入档案馆</span>
+            <span class="button-arrow" aria-hidden="true">↘</span>
+          </a>
+          <button class="text-button" id="random-specimen" type="button">
+            <span class="spark" aria-hidden="true">✳</span>
+            随机翻阅一份标本
+          </button>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>馆藏</dt>
+            <dd>024</dd>
+          </div>
+          <div>
+            <dt>观测时段</dt>
+            <dd>20:00—05:00</dd>
+          </div>
+          <div>
+            <dt>今夜坐标</dt>
+            <dd>31.23° N</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-label="月光下的虚构植物插画">
+        <div class="moon">
+          <span class="moon-label">LUNA / 83%</span>
+          <div class="moon-shade"></div>
+        </div>
+        <div class="visual-caption caption-top">SPECIMEN<br>IN MOTION</div>
+        <div class="visual-caption caption-bottom">NO. 023<br>NIGHT BLOOM</div>
+        <svg class="hero-plant" viewBox="0 0 520 620" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="stem" x1="280" y1="120" x2="250" y2="590" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D5FF9B"/>
+              <stop offset="1" stop-color="#486B55"/>
+            </linearGradient>
+            <linearGradient id="leaf" x1="300" y1="260" x2="150" y2="430" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#B7D99E"/>
+              <stop offset="1" stop-color="#315340"/>
+            </linearGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="9" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <ellipse cx="268" cy="585" rx="132" ry="17" fill="#050B08" opacity=".72"/>
+          <path d="M269 576C281 501 245 445 265 376C279 327 301 293 301 235C301 188 282 158 267 130" stroke="url(#stem)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M269 479C223 469 195 435 151 451C173 486 207 507 266 506" fill="url(#leaf)"/>
+          <path d="M269 479C223 469 195 435 151 451C173 486 207 507 266 506" stroke="#C4EE99" stroke-opacity=".45"/>
+          <path d="M266 408C318 392 351 348 405 359C388 401 346 435 267 441" fill="#41634B"/>
+          <path d="M266 408C318 392 351 348 405 359C388 401 346 435 267 441" stroke="#C4EE99" stroke-opacity=".28"/>
+          <path d="M274 338C231 318 206 284 170 279C173 315 197 342 265 354" fill="#375943"/>
+          <path d="M282 291C318 280 338 251 374 248C369 281 345 303 293 312" fill="#4C7254"/>
+          <path d="M267 130C245 95 248 63 270 25C291 63 292 97 267 130Z" fill="#D8FFA6" filter="url(#softGlow)"/>
+          <path d="M268 131C232 106 199 112 178 84C218 74 251 91 268 131Z" fill="#91B77C"/>
+          <path d="M268 131C300 103 336 106 359 81C318 68 287 90 268 131Z" fill="#91B77C"/>
+          <circle cx="270" cy="81" r="7" fill="#F7F1D1"/>
+          <circle cx="247" cy="103" r="3" fill="#E6FFB1"/>
+          <circle cx="290" cy="105" r="4" fill="#E6FFB1"/>
+          <g stroke="#D8FFA6" stroke-opacity=".56">
+            <path d="M124 410C104 385 113 352 90 331"/>
+            <path d="M389 320C419 301 425 266 453 250"/>
+            <path d="M326 206C350 192 365 167 391 165"/>
+          </g>
+          <g fill="#D8FFA6">
+            <circle cx="90" cy="331" r="3"/>
+            <circle cx="453" cy="250" r="4"/>
+            <circle cx="391" cy="165" r="2.5"/>
+          </g>
+        </svg>
+        <span class="floating-word word-one">NOCTURNAL</span>
+        <span class="floating-word word-two">PHOTOSYNTHESIS<br>BY MOONLIGHT</span>
+      </div>
+
+      <a class="scroll-cue" href="#archive" aria-label="向下浏览">
+        <span>向下探索</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <div class="name-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>OENOTHERA BIENNIS</span><i>✳</i>
+        <span>CESTRUM NOCTURNUM</span><i>✳</i>
+        <span>EPIPHYLLUM OXYPETALUM</span><i>✳</i>
+        <span>BRYUM ARGENTEUM</span><i>✳</i>
+        <span>OENOTHERA BIENNIS</span><i>✳</i>
+        <span>CESTRUM NOCTURNUM</span><i>✳</i>
+        <span>EPIPHYLLUM OXYPETALUM</span><i>✳</i>
+        <span>BRYUM ARGENTEUM</span><i>✳</i>
+      </div>
+    </div>
+
+    <section class="archive" id="archive">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span>THE COLLECTION</span><span>001—024</span></p>
+        <h2>那些<br><em>不追逐太阳</em>的生命</h2>
+        <div class="heading-note">
+          <span class="big-index">24</span>
+          <p>每一份标本都携带一段关于等待、嗅觉与微小光亮的记录。</p>
+        </div>
+      </div>
+
+      <div class="collection-grid">
+        <button class="specimen-card specimen-featured reveal" type="button" data-specimen="moonflower" aria-label="查看月见草标本">
+          <span class="card-meta"><span>NH — 001</span><span>夜间开花</span></span>
+          <span class="specimen-art">
+            <svg viewBox="0 0 420 440" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="petalA">
+                  <stop stop-color="#E7FFB5"/>
+                  <stop offset="1" stop-color="#9FC774"/>
+                </radialGradient>
+              </defs>
+              <path d="M207 402C203 333 220 291 209 222C202 178 190 145 196 102" stroke="#C7E6A4" stroke-width="2.4"/>
+              <path d="M207 329C156 318 137 290 102 299C118 332 147 348 205 348" fill="#3E644D"/>
+              <path d="M211 278C254 262 278 233 315 241C300 276 267 294 212 296" fill="#51775A"/>
+              <g fill="url(#petalA)">
+                <path d="M197 103C148 87 127 60 124 26C171 38 197 64 197 103Z"/>
+                <path d="M198 102C198 59 219 27 251 8C256 49 239 84 198 102Z"/>
+                <path d="M198 103C223 63 258 49 292 52C279 88 248 108 198 103Z"/>
+                <path d="M197 103C150 100 119 79 101 52C143 43 180 63 197 103Z"/>
+                <path d="M197 102C170 76 168 41 184 12C211 40 218 72 197 102Z"/>
+              </g>
+              <circle cx="197" cy="102" r="11" fill="#F5FFD6"/>
+              <circle cx="197" cy="102" r="4" fill="#C3DD55"/>
+              <g fill="#D6FF9C">
+                <circle cx="98" cy="113" r="2"/>
+                <circle cx="317" cy="89" r="3"/>
+                <circle cx="286" cy="182" r="1.8"/>
+              </g>
+            </svg>
+          </span>
+          <span class="card-copy">
+            <span class="latin">Oenothera biennis</span>
+            <strong>月见草</strong>
+            <span class="card-description">只在黄昏之后展开四枚淡黄色花瓣，像是替月亮校准时间。</span>
+          </span>
+          <span class="card-open">查看标本 <i>↗</i></span>
+        </button>
+
+        <button class="specimen-card reveal" type="button" data-specimen="nightjasmine" aria-label="查看夜香木标本">
+          <span class="card-meta"><span>NH — 014</span><span>气味标本</span></span>
+          <span class="specimen-art art-sand">
+            <svg viewBox="0 0 420 440" fill="none" aria-hidden="true">
+              <path d="M211 405C202 345 224 302 205 249C193 215 171 191 177 150" stroke="#BEDCA0" stroke-width="2.4"/>
+              <path d="M208 332C170 323 147 291 113 300C127 331 157 348 206 350" fill="#3D5E48"/>
+              <path d="M211 282C244 268 266 257 292 270C278 297 252 308 213 303" fill="#4C6B51"/>
+              <g fill="#E8ECB5">
+                <path d="M177 151C149 141 137 113 139 87C166 98 180 121 177 151Z"/>
+                <path d="M177 150C180 119 202 95 228 88C228 119 210 143 177 150Z"/>
+                <path d="M177 150C151 126 151 95 164 72C187 94 192 124 177 150Z"/>
+              </g>
+              <path d="M177 150L141 72" stroke="#B7D592" stroke-width="1.2"/>
+              <path d="M177 150L228 88" stroke="#B7D592" stroke-width="1.2"/>
+              <g fill="#D6F3A1">
+                <circle cx="117" cy="97" r="2"/>
+                <circle cx="244" cy="67" r="2.5"/>
+                <circle cx="302" cy="251" r="3"/>
+              </g>
+            </svg>
+          </span>
+          <span class="card-copy">
+            <span class="latin">Cestrum nocturnum</span>
+            <strong>夜香木</strong>
+            <span class="card-description">白色小花并不醒目，却能让整条夜路辨认出它的位置。</span>
+          </span>
+          <span class="card-open">查看标本 <i>↗</i></span>
+        </button>
+
+        <button class="specimen-card reveal" type="button" data-specimen="moonmoss" aria-label="查看月影苔标本">
+          <span class="card-meta"><span>NH — 027</span><span>微型群落</span></span>
+          <span class="specimen-art art-moss">
+            <svg viewBox="0 0 420 440" fill="none" aria-hidden="true">
+              <g stroke="#B7DB95" stroke-linecap="round">
+                <path d="M96 387C111 327 102 285 118 221" stroke-width="2"/>
+                <path d="M145 395C139 330 158 278 144 202" stroke-width="3"/>
+                <path d="M199 402C202 339 187 285 203 195" stroke-width="2.6"/>
+                <path d="M255 399C240 336 258 272 240 221" stroke-width="2.8"/>
+                <path d="M307 389C297 333 319 291 302 240" stroke-width="2"/>
+              </g>
+              <g fill="#D8FFA5">
+                <ellipse cx="118" cy="221" rx="8" ry="23" transform="rotate(-18 118 221)"/>
+                <ellipse cx="144" cy="202" rx="10" ry="28" transform="rotate(15 144 202)"/>
+                <ellipse cx="203" cy="195" rx="9" ry="31"/>
+                <ellipse cx="240" cy="221" rx="8" ry="25" transform="rotate(-12 240 221)"/>
+                <ellipse cx="302" cy="240" rx="7" ry="21" transform="rotate(18 302 240)"/>
+              </g>
+              <g fill="#7C9D71">
+                <ellipse cx="120" cy="268" rx="14" ry="5" transform="rotate(-34 120 268)"/>
+                <ellipse cx="149" cy="256" rx="17" ry="6" transform="rotate(25 149 256)"/>
+                <ellipse cx="202" cy="254" rx="18" ry="6" transform="rotate(-28 202 254)"/>
+                <ellipse cx="243" cy="280" rx="15" ry="5" transform="rotate(28 243 280)"/>
+              </g>
+              <circle cx="201" cy="98" r="45" fill="#D7FFAA" fill-opacity=".1" stroke="#D7FFAA" stroke-opacity=".35"/>
+              <circle cx="201" cy="98" r="5" fill="#E9FFB8"/>
+            </svg>
+          </span>
+          <span class="card-copy">
+            <span class="latin">Bryum argenteum</span>
+            <strong>月影苔</strong>
+            <span class="card-description">在石缝和旧墙的背面形成柔软群落，收集极微弱的月光。</span>
+          </span>
+          <span class="card-open">查看标本 <i>↗</i></span>
+        </button>
+      </div>
+
+      <div class="archive-footer reveal">
+        <p>档案持续更新。<br>下一次采集：新月之后。</p>
+        <button type="button" class="button button-outline" id="random-specimen-secondary">
+          <span>随机抽取一份馆藏</span><span aria-hidden="true">21 / 24</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="field-notes" id="field-notes">
+      <div class="field-intro reveal">
+        <p class="eyebrow"><span>NIGHT WATCH</span><span>OBSERVATION LOG</span></p>
+        <h2>守夜人<br>在凌晨留下了<br><em>三行字</em></h2>
+        <p>没有照片，没有定位，只有气味和光线经过时给人的短暂印象。</p>
+      </div>
+
+      <div class="notes-list">
+        <article class="note reveal">
+          <div class="note-time"><span>02:17</span><small>NOV / 16</small></div>
+          <div class="note-marker" aria-hidden="true"></div>
+          <div class="note-body">
+            <p>“月见草在无人注视时开得更快。花瓣展开的声音，其实像纸张离开桌面。”</p>
+            <span>东侧温室 · 湿度 78%</span>
+          </div>
+        </article>
+        <article class="note reveal">
+          <div class="note-time"><span>03:41</span><small>NOV / 19</small></div>
+          <div class="note-marker" aria-hidden="true"></div>
+          <div class="note-body">
+            <p>“今天先闻到夜香木，才看见它。气味比形体更早抵达一个人的记忆。”</p>
+            <span>旧植物园 · 东南风 1.2m/s</span>
+          </div>
+        </article>
+        <article class="note reveal">
+          <div class="note-time"><span>04:06</span><small>NOV / 24</small></div>
+          <div class="note-marker" aria-hidden="true"></div>
+          <div class="note-body">
+            <p>“苔藓把月光留在了叶片边缘。天亮以后，它们会假装什么也没有发生。”</p>
+            <span>北墙裂缝 · 气温 9°C</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="night-dial reveal" aria-label="当前模拟月相">
+        <div class="dial-orbit">
+          <span class="dial-moon"></span>
+          <span class="dial-tick tick-one"></span>
+          <span class="dial-tick tick-two"></span>
+          <span class="dial-label">MOON<br><strong id="moon-percent">83%</strong></span>
+        </div>
+        <p>今夜月光强度</p>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-copy reveal">
+        <p class="eyebrow"><span>OPEN AFTER SUNSET</span><span>ADMISSION FREE</span></p>
+        <h2>把夜晚<br>留给会等待的<br><em>事物。</em></h2>
+      </div>
+      <form class="visit-form reveal" id="night-letter">
+        <label for="email">留下你的夜间地址</label>
+        <p>每月新月与满月，我们会寄出一份新的观察记录。不喧哗，不频繁。</p>
+        <div class="input-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@somewhere.night" required>
+          <button type="submit" aria-label="订阅夜间观察记录">订阅 <span aria-hidden="true">→</span></button>
+        </div>
+        <span class="form-message" id="form-message" role="status"></span>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span class="footer-seal">NH</span>
+      <p>夜行植物档案馆<br>一座关于黑暗、气味与等待的虚构档案。</p>
+    </div>
+    <div class="footer-links">
+      <a href="#archive">馆藏</a>
+      <a href="#field-notes">守夜记录</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+    <div class="footer-meta">
+      <span>OPEN 20:00 — 05:00</span>
+      <span>31.23° N / 121.47° E</span>
+      <span>© 2026 NH ARCHIVE</span>
+    </div>
+  </footer>
+
+  <dialog class="specimen-dialog" id="specimen-dialog">
+    <button class="dialog-close" type="button" aria-label="关闭标本详情">×</button>
+    <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
+    <div class="dialog-content">
+      <p class="dialog-kicker" id="dialog-kicker">NH — 001 / NIGHT BLOOM</p>
+      <h2 id="dialog-title">月见草</h2>
+      <p class="dialog-latin" id="dialog-latin">Oenothera biennis</p>
+      <p class="dialog-note" id="dialog-note"></p>
+      <dl class="dialog-data">
+        <div><dt>科属</dt><dd id="dialog-family"></dd></div>
+        <div><dt>采集地</dt><dd id="dialog-place"></dd></div>
+        <div><dt>开放时间</dt><dd id="dialog-time"></dd></div>
+        <div><dt>气味记录</dt><dd id="dialog-scent"></dd></div>
+      </dl>
+      <button class="dialog-next" type="button">翻阅下一份 <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript，以查看标本详情和夜间动效。</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
